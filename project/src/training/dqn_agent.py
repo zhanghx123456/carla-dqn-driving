@@ -229,7 +229,19 @@ class DQNAgent:
 
     def load(self, path: str):
         """载入神经网络模型检查点"""
-        checkpoint = torch.load(path, map_location=self.device)
+        # The optional trial checkpoint is split for low-bandwidth downloads.
+        from pathlib import Path
+        import hashlib
+        import io
+        source = Path(path)
+        if not source.is_file() and source.name == 'dqn_best.pth':
+            parts = sorted(source.parent.glob(source.name + '.part??'))
+            if parts:
+                payload = b''.join(part.read_bytes() for part in parts)
+                if hashlib.sha256(payload).hexdigest() != '7ca3bbe8ee4c762ec6234eb5173a08158e9e8d7d5fc1e4d2cfdc9f52bbc312d9':
+                    raise ValueError('Incomplete or corrupt trial checkpoint. Check parts 01 through 07.')
+                source = io.BytesIO(payload)
+        checkpoint = torch.load(source, map_location=self.device)
         self.q_network.load_state_dict(checkpoint['q_network'])
         self.target_network.load_state_dict(checkpoint['target_network'])
         self.optimizer.load_state_dict(checkpoint['optimizer'])

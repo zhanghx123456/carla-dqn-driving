@@ -51,7 +51,7 @@ $env:PYTHONPATH = Join-Path (Split-Path $env:CARLA_SIM_PATH) "PythonAPI\carla"
 - [V2 训练与评估](project/scripts/speed_v2.py) 实现 11 维状态、7 档速度、干预惩罚与固定划分。 [V1](project/scripts/speed.py) 保留 8 维状态和 5 档速度基线。
 - [融合流程](project/scripts/integrated.py) 负责帧同步、点云投影和目标关联。[算法模块](project/src) 包括规划、控制、感知、环境和学习器。D* Lite、PPO 和 PointNet++ 代码保留供研究，未参与 V2 训练。
 - [V2 原始记录](project/results/speed_v2) 包含路线坐标、逐回合日志、逐步决策、验证与测试明细、TensorBoard 事件、最佳与最终权重、完整断点。[V1 记录](project/results/speed_v1) 单独保存。
-- [初版闭环](project/results/integrated) 包含一次仿真中的检测图、逐帧数据与汇总。早期试跑的 `trial/models/dqn_best.pth` 是仅供演示的精简导出，保留在线网络参数，省略优化器历史，目标网络共享在线权重。其余正式模型保持原始训练文件。
+- [初版闭环](project/results/integrated) 包含一次仿真中的检测图、逐帧数据与汇总。早期试跑的 `trial/models/dqn_best.pth.part01` 至 `.part07` 是仅供演示的精简导出（运行时自动拼接并校验 SHA-256），保留在线网络参数，省略优化器历史，目标网络共享在线权重。其余正式模型保持原始训练文件。
 - 运行 `python verify_results.py` 可不启动仿真直接核对实验统计。复验会受显卡、传感器时序、仿真器状态和随机性影响。
 
 ## 许可
