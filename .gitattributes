@@ -4,3 +4,4 @@
 *.pt binary
 *.pth binary
 *.tfevents.* binary
+trial/models/*.part* binary

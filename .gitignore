@@ -12,3 +12,4 @@ project/models/
 project/yolov8*.pt
 *.log
 *.tmp
+trial/models/dqn_best.pth
