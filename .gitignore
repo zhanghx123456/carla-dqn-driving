@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env*
+.idea/
+.vscode/
+Python/
+WindowsNoEditor/
+project/runs/
+project/models/
+project/yolov8*.pt
+*.log
+*.tmp

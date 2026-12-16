@@ -1,0 +1,13 @@
+{
+  "frames": 319,
+  "matched": 83,
+  "vision_changed_target": 64,
+  "stopped": 1,
+  "resumed": 1,
+  "displacement": 52.8446159362793,
+  "goal_error": 2.2121903896331787,
+  "collision": false,
+  "checkpoint": "trial/models/dqn_best.pth",
+  "updates": 1,
+  "waypoints": 56
+}

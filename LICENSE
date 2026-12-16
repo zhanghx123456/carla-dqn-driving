@@ -1,0 +1,41 @@
+MIT License
+
+Copyright (c) 2024 Student
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 第三方依赖许可证说明
+
+本项目依赖以下开源库，各库遵循其各自的许可证：
+
+| 依赖库 | 许可证 | 是否可选 |
+|---|---|---|
+| CARLA | MIT | 否 |
+| PyTorch | BSD-3 | 否 |
+| NumPy | BSD-3 | 否 |
+| Matplotlib | PSF-based | 否 |
+| OpenCV | Apache 2.0 | 否 |
+| Gymnasium | Apache 2.0 | 否 |
+| TensorBoard | Apache 2.0 | 否 |
+| ultralytics (YOLOv8) | **AGPL-3.0** | **是**（不安装则感知模块降级） |
+
+> **注意**: 如果你安装了 `ultralytics` (YOLOv8)，该项目的感知模块将受 AGPL-3.0 协议约束。
+> 如需保持整体 MIT 协议，请勿安装 ultralytics，感知模块会自动降级为模拟模式。

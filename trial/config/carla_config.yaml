@@ -1,0 +1,28 @@
+carla:
+  host: localhost
+  port: 2000
+  timeout: 10.0
+
+traffic_manager:
+  port: 8005
+
+map:
+  town: Town03
+  weather: ClearNoon
+
+vehicle:
+  model: vehicle.tesla.model3
+  spawn_point: 0
+
+sensors:
+  camera:
+    width: 640
+    height: 480
+    fov: 90
+    position: [1.5, 0.0, 1.4]
+  lidar:
+    channels: 32
+    range: 50.0
+    points_per_second: 120000
+    rotation_frequency: 20
+    position: [0.0, 0.0, 2.0]

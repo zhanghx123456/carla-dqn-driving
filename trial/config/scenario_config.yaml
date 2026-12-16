@@ -1,0 +1,42 @@
+max_steps: 500
+
+scenarios:
+  urban:
+    name: "Urban Navigation"
+    map: Town03
+    obstacles: true
+    pedestrians: true
+    traffic_lights: true
+    weather: [ClearNoon, WetNoon, HardRainNoon]
+    traffic:
+      num_vehicles: 10
+      num_walkers: 8
+
+  highway:
+    name: "Highway Driving"
+    map: Town06
+    obstacles: true
+    pedestrians: false
+    traffic_lights: false
+    weather: [ClearNoon]
+    traffic:
+      num_vehicles: 30
+      num_walkers: 0
+
+  parking:
+    name: "Parking Navigation"
+    map: Town05
+    obstacles: true
+    pedestrians: true
+    traffic_lights: false
+    weather: [ClearNoon]
+    traffic:
+      num_vehicles: 10
+      num_walkers: 10
+
+reward:
+  reached_goal: 1000
+  collision: -500
+  speed_bonus: 0.1
+  lane_penalty: -10
+  smoothness_bonus: 0.05
